@@ -29,11 +29,14 @@ export function PageMeta({
   description,
   path,
   image = DEFAULT_IMAGE,
+  type = 'website',
 }: {
   title: string
   description: string
   path: string
   image?: string
+  /** Open Graph type: 'article' for blog posts, 'website' everywhere else. */
+  type?: 'website' | 'article'
 }) {
   useEffect(() => {
     const fullTitle = title.includes(SITE_NAME) ? title : `${title} · ${SITE_NAME}`
@@ -41,7 +44,7 @@ export function PageMeta({
     document.title = fullTitle
 
     setMeta('description', description)
-    setMeta('og:type', 'website', 'property')
+    setMeta('og:type', type, 'property')
     setMeta('og:site_name', SITE_NAME, 'property')
     setMeta('og:title', fullTitle, 'property')
     setMeta('og:description', description, 'property')
@@ -68,7 +71,7 @@ export function PageMeta({
       return
     }
     window.scrollTo({ top: 0 })
-  }, [title, description, path, image])
+  }, [title, description, path, image, type])
 
   return null
 }

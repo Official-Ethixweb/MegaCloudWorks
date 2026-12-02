@@ -9,6 +9,8 @@ import { Services } from './pages/Services'
 import { Work } from './pages/Work'
 import { Contact } from './pages/Contact'
 import { NotFound } from './pages/NotFound'
+import { Blog } from './pages/Blog'
+import { BlogPost } from './pages/BlogPost'
 
 // Case-study detail pulls in the full 20-screen interactive phone UI
 // library (~1600 lines), split out so it only loads when a project is
@@ -92,6 +94,8 @@ function AppRoutes() {
           <Route path="/work" element={<Work />} />
           <Route path="/work/:slug" element={<WorkDetail />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
 
           {/* concept comparison: reference only */}
           <Route path="/concepts" element={<Gallery />} />

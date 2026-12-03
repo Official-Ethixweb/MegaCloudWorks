@@ -4,7 +4,9 @@
 export type BlogBlock =
   | { type: 'p'; text: string }
   | { type: 'h2'; id: string; text: string }
+  | { type: 'h3'; text: string }
   | { type: 'figure'; src: string; alt: string; caption?: string }
+  | { type: 'table'; head: [string, string]; rows: [string, string][] }
 
 export type BlogPost = {
   slug: string
@@ -28,8 +30,165 @@ export const BLOG_HERO = {
 }
 
 const IMG = '/blog/app-development-process'
+const IMG_NX = '/blog/native-vs-cross-platform-app-development'
 
 export const POSTS: BlogPost[] = [
+  {
+    slug: 'native-vs-cross-platform-app-development',
+    title: 'Native vs Cross-Platform App Development: Which One Fits Your Product?',
+    metaTitle: 'Native vs Cross-Platform App Development',
+    description:
+      'Compare native vs cross-platform app development, including Flutter, React Native, and Kotlin Multiplatform, to choose the right architecture.',
+    excerpt:
+      'Native, Flutter, React Native or Kotlin Multiplatform: how each approach works, where each fits, and four questions to answer before you commit.',
+    category: 'Engineering',
+    publishedAt: '2026-12-03',
+    readMinutes: 5,
+    cover: {
+      src: `${IMG_NX}/two-approaches.webp`,
+      thumb: `${IMG_NX}/two-approaches-800.webp`,
+      share: `${IMG_NX}/two-approaches-share.jpg`,
+      alt: 'Two approaches, one goal: native development with separate Swift and Kotlin codebases versus cross-platform development with one shared codebase for iOS and Android',
+    },
+    body: [
+      {
+        type: 'p',
+        text: 'Imagine a customer booking an appointment in your app. They choose a time, upload a photo, receive a reminder, and reschedule later. What looks like a few taps involves camera access, notifications, reliable data, and an experience that feels right on iPhone and Android.',
+      },
+      {
+        type: 'p',
+        text: 'That is the decision behind **native vs cross-platform app development**. It is not simply one codebase versus two. It is about what needs platform-specific attention, what can be shared, and what your team can maintain after launch.',
+      },
+      { type: 'h2', id: 'control-not-just-code', text: 'The Trade-Off Is Control, Not Just Code' },
+      {
+        type: 'p',
+        text: "Native development means building specifically for each operating system. Android teams commonly use Kotlin and Jetpack Compose; Apple-platform teams use Swift and SwiftUI. These tools provide direct access to platform APIs and familiar operating-system conventions. See [Android's Kotlin-first guidance](https://developer.android.com/kotlin/first), [Jetpack Compose](https://developer.android.com/compose), and [Apple's SwiftUI overview](https://developer.apple.com/swiftui/).",
+      },
+      {
+        type: 'figure',
+        src: `${IMG_NX}/two-approaches.webp`,
+        alt: 'Two approaches, one goal: native development with separate Swift and Kotlin codebases versus cross-platform development with one shared codebase for iOS and Android',
+      },
+      {
+        type: 'p',
+        text: 'That control can matter for specialized camera behavior, Bluetooth, graphics, or background tasks. The trade-off is duplicated work: features, fixes, and testing may need separate implementation. Designs, backend services, and product rules can still be shared, but each app needs maintenance.',
+      },
+      { type: 'h2', id: 'cross-platform-approaches', text: 'Cross-Platform Is Not One Single Approach' },
+      {
+        type: 'p',
+        text: 'Cross-platform frameworks reduce duplicated work in different ways. The distinction matters.',
+      },
+      { type: 'h3', text: 'Flutter: When Visual Consistency Matters' },
+      {
+        type: 'p',
+        text: "Flutter uses Dart and draws its interface with its own rendering engine, not the operating system's built-in UI widgets. For mobile release builds, Dart is ahead-of-time compiled into native machine code. This can suit a product that needs a consistent, custom visual language. [Flutter's FAQ](https://docs.flutter.dev/resources/faq) explains its rendering and compilation model.",
+      },
+      {
+        type: 'p',
+        text: "Device features may need a plugin, native library, or platform-specific code. Check the quality and maintenance of the integration your app actually requires. See [Flutter's platform integration guide](https://docs.flutter.dev/platform-integration).",
+      },
+      { type: 'h3', text: 'React Native: Familiar Ground for React Teams' },
+      {
+        type: 'p',
+        text: 'React Native lets developers build iOS and Android apps with React and JavaScript or TypeScript. Its components are backed by native platform views, so the result is not simply a website inside an app. [The React Native component guide](https://reactnative.dev/docs/intro-react-native-components) explains the model.',
+      },
+      {
+        type: 'p',
+        text: 'React teams may find it familiar, but iOS and Android still differ. React Native supports platform-specific code and native modules for features that need platform-level implementation. See its guides to [platform-specific code](https://reactnative.dev/docs/platform-specific-code) and [native integration](https://reactnative.dev/docs/native-platform).',
+      },
+      { type: 'h3', text: 'Kotlin Multiplatform: Share Logic, Keep Native Screens' },
+      {
+        type: 'p',
+        text: "Kotlin Multiplatform (KMP) lets teams choose what to share. A project can reuse networking, data handling, and business rules while keeping SwiftUI or UIKit on iOS and native UI on Android. Compose Multiplatform can also share interfaces. [JetBrains' KMP overview](https://kotlinlang.org/docs/multiplatform/kmp-overview.html) explains the options.",
+      },
+      {
+        type: 'p',
+        text: 'Think of KMP as a dial, not an all-or-nothing switch. Start with one well-defined module and expand when useful. It still needs clear boundaries and people who can maintain shared and platform-specific code.',
+      },
+      {
+        type: 'figure',
+        src: `${IMG_NX}/three-frameworks.webp`,
+        alt: 'Flutter vs React Native vs Kotlin Multiplatform: language, UI approach, shared elements and main advantage of each framework',
+      },
+      { type: 'h2', id: 'hardest-user-journey', text: 'Choose for the Hardest User Journey, Not the App Category' },
+      {
+        type: 'p',
+        text: 'A booking app is not automatically cross-platform, and a camera app is not automatically native. Start with the workflow that would be most damaging if it felt slow or unreliable: capturing images, syncing offline data, connecting to Bluetooth, or completing a purchase.',
+      },
+      {
+        type: 'table',
+        head: ['Your main priority', 'Evaluate first'],
+        rows: [
+          ['Deep platform integration or specialized device behavior', 'Native'],
+          ['A consistent, custom interface', 'Flutter'],
+          ['Reusing React skills with native mobile UI', 'React Native'],
+          ['Shared business logic with native screens', 'Kotlin Multiplatform'],
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Treat this as a shortlist, not a verdict. Any approach may need platform-specific work. The best fit depends on the features, team skills, and support plan.',
+      },
+      {
+        type: 'figure',
+        src: `${IMG_NX}/architecture-decision.webp`,
+        alt: 'Which mobile architecture fits your product: a decision tree pointing to native, Flutter, React Native or Kotlin Multiplatform based on what matters most',
+      },
+      { type: 'h2', id: 'four-questions', text: 'Four Questions to Answer Before You Commit' },
+      {
+        type: 'p',
+        text: '**1. What must the phone do?** List camera, location, Bluetooth, notifications, offline access, and background tasks. Identify the riskiest dependency first.',
+      },
+      {
+        type: 'p',
+        text: '**2. How should each platform feel?** Decide whether consistency is the goal or whether each app should follow familiar platform patterns.',
+      },
+      {
+        type: 'p',
+        text: '**3. Who will maintain it?** Consider team experience, libraries, testing capability, and ownership of native integrations.',
+      },
+      {
+        type: 'p',
+        text: '**4. What happens after launch?** Account for OS updates, security fixes, accessibility, store submissions, dependency upgrades, and future features. The first release is only the beginning.',
+      },
+      { type: 'h2', id: 'prove-the-architecture', text: 'Make the Architecture Prove Itself' },
+      {
+        type: 'p',
+        text: 'Build a proof of concept around your most challenging requirement rather than focusing only on a polished login screen. Test it on representative iOS and Android devices to evaluate the user experience, integrations, real-world performance, and effort required to maintain both platforms.',
+      },
+      {
+        type: 'p',
+        text: 'Choosing the right architecture is only the beginning. A structured development process helps turn that decision into a reliable, scalable product. [MegaCloudWorks](/) can help you navigate this journey. Learn more about the [app development process](/blog/app-development-process) and the key stages involved in building a successful application.',
+      },
+      {
+        type: 'p',
+        text: 'The right architecture is not the one with the loudest promise or the shortest demo. It is the one that helps your app deliver a consistent experience across supported devices and keeps working reliably long after launch.',
+      },
+      {
+        type: 'figure',
+        src: `${IMG_NX}/pre-development-checklist.webp`,
+        alt: 'Before you choose your mobile app architecture: a pre-development checklist covering device capabilities, user experience, technical readiness and long-term maintenance',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can a cross-platform app use the camera, GPS, and Bluetooth?',
+        a: 'Yes. Frameworks can access device features through plugins, native modules, or custom native code. Verify support for critical features and test on the devices your audience uses.',
+      },
+      {
+        q: 'Is Flutter better than React Native?',
+        a: 'Neither is best for every product. Flutter renders its own UI; React Native uses platform-backed components. Compare design needs, team skills, integrations, and likely platform-specific code.',
+      },
+      {
+        q: 'Are cross-platform apps slower than native apps?',
+        a: 'Not automatically. Performance depends on the framework, implementation, device, and workload. Benchmark demanding features in a prototype rather than relying on broad claims.',
+      },
+      {
+        q: 'Can an app combine native and cross-platform development?',
+        a: 'Yes. KMP can share selected logic while retaining native interfaces. Flutter and React Native can also connect to platform-specific code when needed.',
+      },
+    ],
+  },
   {
     slug: 'app-development-process',
     title: 'How We Take an App from Idea to Launch: A Smarter App Development Process',

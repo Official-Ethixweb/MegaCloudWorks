@@ -101,6 +101,41 @@ export function BlogPost() {
                   </h2>
                 )
               }
+              if (block.type === 'h3') {
+                return (
+                  <h3 key={i} className="mt-10 font-sans text-xl font-extrabold leading-snug tracking-tight text-[var(--ink)] sm:text-[1.35rem]">
+                    {block.text}
+                  </h3>
+                )
+              }
+              if (block.type === 'table') {
+                return (
+                  <div key={i} className="my-8 overflow-x-auto rounded-[var(--lift-radius)] border border-[var(--line)]">
+                    <table className="w-full border-collapse text-left text-[1rem] leading-[1.6]">
+                      <thead>
+                        <tr>
+                          {block.head.map((h) => (
+                            <th key={h} scope="col" className="border-b border-[var(--line)] px-5 py-3.5 font-sans font-bold text-[var(--ink)]">
+                              {h}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {block.rows.map((row, r) => (
+                          <tr key={r} className={r < block.rows.length - 1 ? 'border-b border-[var(--line)]' : undefined}>
+                            {row.map((cell, c) => (
+                              <td key={c} className={c === 0 ? 'px-5 py-3.5 text-[var(--ink-soft)]' : 'px-5 py-3.5 font-semibold text-[var(--ink)]'}>
+                                {cell}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )
+              }
               if (block.type === 'figure') {
                 return (
                   <Reveal key={i} className="my-10">
